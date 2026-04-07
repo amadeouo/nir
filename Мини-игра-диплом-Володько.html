@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Динозаврик Магнит - Получи промокод!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background-color: #f5f5f5;
+            overflow: hidden;
+            height: 100vh;
+            height: -webkit-fill-available;
+            margin: 0;
+            padding: 0;
+        }
+
+        .app-container {
+            width: 100vw;
+            width: 100dvw;
+            height: 100vh;
+            height: -webkit-fill-available;
+            height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f5f5f5 0%, #efefef 100%);
+            overflow: hidden;
+        }
+
+        .screen {
+            width: 100%;
+            height: 100%;
+            display: none;
+            -webkit-flex-direction: column;
+            flex-direction: column;
+            -webkit-align-items: center;
+            align-items: center;
+            -webkit-justify-content: center;
+            justify-content: center;
+            position: relative;
+            background-color: #fff;
+            -webkit-animation: fadeIn 0.3s ease-in;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @-webkit-keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Экран 1: Заказ в пути */
+        .order-screen {
+            display: none;
+            flex-direction: column;
+            justify-content: flex-start;
+            background: linear-gradient(135deg, #e8f5e9 0%, #fff9c4 100%);
+            padding: 0;
+            padding-bottom: 20px;
+            text-align: center;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .order-screen.active {
+            display: flex;
+        }
+
+        .order-header {
+            position: relative;
+            width: 100%;
+            padding: 15px 20px;
+            background-color: #d32f2f;
+            z-index: 5;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+
+        .order-header h1 {
+            color: white;
+            font-size: 24px;
+            margin: 0;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .delivery-status {
+            margin: 20px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            background-color: rgba(211, 47, 47, 0.1);
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .delivery-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #d32f2f;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            -webkit-animation: slideInLeft 0.6s ease-out;
+            animation: slideInLeft 0.6s ease-out;
+        }
+
+        @-webkit-keyframes slideInLeft {
+            from { -webkit-transform: translateX(-30px); transform: translateX(-30px); opacity: 0; }
+            to { -webkit-transform: translateX(0); transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideInLeft {
+            from { transform: translateX(-30px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .delivery-text {
+            font-size: 16px;
+            color: #333;
+        }
+
+        .delivery-text strong {
+            color: #d32f2f;
+            font-weight: 600;
+        }
+
+        .game-offer {
+            background-color: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 0 20px 20px;
+            width: calc(100% - 40px);
+            max-width: 500px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+
+        .game-offer h2 {
+            color: #d32f2f;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .game-offer p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .cart-section {
+            width: calc(100% - 40px);
+            max-width: 500px;
+            margin: 0 20px 20px;
+            background-color: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+
+        .cart-section-title {
+            color: #333;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .cart-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cart-item-name {
+            color: #333;
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .cart-item-details {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .cart-item-price {
+            color: #d32f2f;
+            font-weight: 600;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: auto;
+            background-color: #f5f5f5;
+            border-radius: 20px;
+            padding: 4px 8px;
+        }
+
+        .quantity-btn {
+            width: 28px;
+            height: 28px;
+            border: none;
+            background-color: #d32f2f;
+            color: white;
+            border-radius: 50%;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            padding: 0;
+        }
+
+        .quantity-btn:active {
+            background-color: #b71c1c;
+            -webkit-transform: scale(0.95);
+            transform: scale(0.95);
+        }
+
+        .quantity-number {
+            min-width: 20px;
+            text-align: center;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Экран 2: Выбор игры */
+        .games-screen {
+            background: linear-gradient(135deg, #e3f2fd 0%, #fff9c4 100%);
+            padding: 20px;
+            padding-bottom: 30px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .games-header {
+            margin-bottom: 30px;
+        }
+
+        .games-header h1 {
+            color: #d32f2f;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .game-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            -webkit-transition: -webkit-transform 0.2s, box-shadow 0.2s;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 2px solid transparent;
+        }
+
+        .game-card:active {
+            -webkit-transform: scale(0.98);
+            -webkit-transform: scale(0.98);
+            transform: scale(0.98);
+            box-shadow: 0 4px 12px rgba(211, 47, 47, 0.3);
+            border-color: #d32f2f;
+        }
+
+        .game-card h3 {
+            color: #d32f2f;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .game-card p {
+            color: #999;
+            font-size: 13px;
+        }
+
+        /* Экран 3: Сама игра */
+        .game-screen {
+            background: linear-gradient(135deg, #87ceeb 0%, #e0f6ff 100%);
+            position: relative;
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        .game-header {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .game-header h2 {
+            color: #d32f2f;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .score-display {
+            background-color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            color: #d32f2f;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .game-canvas-wrapper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #87ceeb 0%, #e0f6ff 100%);
+        }
+
+        .game-instructions {
+            display: none;
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            -webkit-transform: translateX(-50%);
+            transform: translateX(-50%);
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #666;
+            text-align: center;
+            z-index: 5;
+            -webkit-transition-duration: 0.2s;
+            transition-duration: 0.2s;
+        }
+        
+        .game-instructions.active {
+            display: flex;
+        }
+
+        /* Модальные окна */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background-color: white;
+            border-radius: 16px;
+            padding: 30px 20px;
+            text-align: center;
+            max-width: 90%;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            -webkit-animation: slideUp 0.3s ease-out;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @-webkit-keyframes slideUp {
+            from { -webkit-transform: translateY(40px); transform: translateY(40px); opacity: 0; }
+            to { -webkit-transform: translateY(0); transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal h3 {
+            color: #d32f2f;
+            font-size: 22px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .modal p {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .modal-emoji {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            flex-direction: column;
+        }
+
+        .btn {
+            padding: 14px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            -webkit-transition: all 0.2s;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background-color: #d32f2f;
+            color: white;
+            width: calc(100% - 40px);
+            max-width: 500px;
+            margin: 0 20px;
+            flex-shrink: 0;
+        }
+
+        .btn-primary:active {
+            background-color: #b71c1c;
+            -webkit-transform: scale(0.98);
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background-color: #f5f5f5;
+            color: #333;
+            border: 2px solid #d32f2f;
+            width: calc(100% - 40px);
+            max-width: 500px;
+            margin: 20px auto 0;
+        }
+
+        .btn-secondary:active {
+            background-color: #e0e0e0;
+            -webkit-transform: scale(0.98);
+            transform: scale(0.98);
+        }
+
+        /* Экран 4: Выбор промокода */
+        .promo-screen {
+            background: linear-gradient(135deg, #fff9c4 0%, #ffccbc 100%);
+            padding: 20px;
+            padding-bottom: 30px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .promo-screen.active {
+            display: flex !important;
+        }
+
+        .promo-screen h1 {
+            color: #d32f2f;
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .promo-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 30px;
+        }
+
+        .promo-card {
+            background-color: white;
+            padding: 16px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            -webkit-transition: all 0.2s;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .promo-card:active {
+            -webkit-transform: scale(0.98);
+            transform: scale(0.98);
+            border-color: #d32f2f;
+            box-shadow: 0 4px 12px rgba(211, 47, 47, 0.3);
+        }
+
+        .promo-code {
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            font-weight: 700;
+            color: #d32f2f;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+
+        .promo-description {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 10px;
+        }
+
+        .promo-discount {
+            font-size: 14px;
+            font-weight: 600;
+            color: #4caf50;
+        }
+
+        .promo-button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #d32f2f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            -webkit-transition: all 0.2s;
+            transition: all 0.2s;
+        }
+
+        .promo-button:active {
+            background-color: #b71c1c;
+            -webkit-transform: scale(0.98);
+            transform: scale(0.98);
+        }
+
+        .final-modal {
+            text-align: center;
+        }
+
+        .final-modal h3 {
+            color: #4caf50;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .final-code {
+            font-family: 'Courier New', monospace;
+            font-size: 28px;
+            font-weight: 700;
+            color: #d32f2f;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-radius: 8px;
+        }
+
+        .final-text {
+            font-size: 14px;
+            color: #666;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .order-header h1 {
+                font-size: 20px;
+                padding: 12px 0;
+            }
+
+            .order-header {
+                padding: 12px 15px;
+            }
+
+            .delivery-status {
+                margin: 15px;
+                padding: 12px;
+                gap: 10px;
+            }
+
+            .delivery-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 24px;
+            }
+
+            .delivery-text {
+                font-size: 14px;
+            }
+
+            .cart-section {
+                width: calc(100% - 30px);
+                margin: 0 15px 15px;
+                padding: 12px;
+            }
+
+            .cart-section-title {
+                font-size: 16px;
+            }
+
+            .cart-item {
+                padding: 10px 0;
+            }
+
+            .cart-item-image {
+                width: 50px;
+                height: 50px;
+                font-size: 28px;
+                margin-right: 10px;
+            }
+
+            .cart-item-name {
+                font-size: 14px;
+            }
+
+            .cart-item-details {
+                font-size: 12px;
+            }
+
+            .game-offer {
+                margin: 0 15px 15px;
+                padding: 12px;
+                width: calc(100% - 30px);
+            }
+
+            .game-offer h2 {
+                font-size: 18px;
+            }
+
+            .game-offer p {
+                font-size: 13px;
+            }
+
+            .btn {
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+
+            .btn-primary {
+                width: calc(100% - 30px);
+                margin: 0 15px;
+            }
+
+            .modal {
+                padding: 20px 15px;
+                margin: 20px;
+                max-width: calc(100% - 40px);
+            }
+
+            .game-header {
+                top: 10px;
+                left: 10px;
+                right: 10px;
+            }
+
+            .game-header h2 {
+                font-size: 16px;
+            }
+
+            .score-display {
+                padding: 6px 12px;
+                font-size: 14px;
+            }
+
+            .game-instructions {
+                font-size: 11px;
+                bottom: 10px;
+                padding: 8px 10px;
+                left: 10px;
+                right: 10px;
+                -webkit-transform: none;
+                transform: none;
+                width: calc(100% - 20px);
+            }
+
+            .promo-screen {
+                padding: 15px;
+                padding-bottom: 20px;
+            }
+
+            .promo-grid {
+                gap: 12px;
+            }
+
+            .games-screen {
+                padding: 15px;
+                padding-bottom: 20px;
+            }
+
+            .games-header h1 {
+                font-size: 20px;
+            }
+
+            .promo-screen h1 {
+                font-size: 20px;
+                margin-bottom: 20px;
+            }
+
+            .promo-card {
+                padding: 12px;
+            }
+
+            .promo-code {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Экран 1: Заказ в пути -->
+        <div class="screen order-screen active" id="orderScreen">
+            <div class="order-header">
+                <h1 style="color: white">Магнит</h1>
+            </div>
+
+            <div class="delivery-status">
+                <div class="delivery-icon">🚗</div>
+                <div class="delivery-text">
+                    Курьер <strong>в пути</strong><br>
+                    Прибудет через 25 минут
+                </div>
+            </div>
+
+            <div class="cart-section">
+                <div class="cart-section-title">Ваш заказ</div>
+                
+                <div class="cart-item">
+                    <div class="cart-item-image">🥛</div>
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">Молоко пастеризованное</div>
+                        <div class="cart-item-details">
+                            <span class="cart-item-price">89 ₽</span>
+                            <span>•</span>
+                            <span>1 л</span>
+                        </div>
+                    </div>
+                    <div class="cart-item-quantity">
+                        <span class="quantity-number">1</span>
+                    </div>
+                </div>
+
+                <div class="cart-item">
+                    <div class="cart-item-image">🍞</div>
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">Хлеб белый нарезной</div>
+                        <div class="cart-item-details">
+                            <span class="cart-item-price">65 ₽</span>
+                            <span>•</span>
+                            <span>500 г</span>
+                        </div>
+                    </div>
+                    <div class="cart-item-quantity">
+                        <span class="quantity-number">1</span>
+                    </div>
+                </div>
+
+                <div class="cart-item">
+                    <div class="cart-item-image">🍌</div>
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">Бананы</div>
+                        <div class="cart-item-details">
+                            <span class="cart-item-price">145 ₽</span>
+                            <span>•</span>
+                            <span>1 кг</span>
+                        </div>
+                    </div>
+                    <div class="cart-item-quantity">
+                        <span class="quantity-number">1</span>
+                    </div>
+                </div>
+
+                <div class="cart-item">
+                    <div class="cart-item-image">🥚</div>
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">Яйца куриные С1</div>
+                        <div class="cart-item-details">
+                            <span class="cart-item-price">125 ₽</span>
+                            <span>•</span>
+                            <span>10 шт</span>
+                        </div>
+                    </div>
+                    <div class="cart-item-quantity">
+                        <span class="quantity-number">1</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-offer">
+                <h2>Получи промокод бесплатно!</h2>
+                <p>Поиграй в нашу мини-игру и выигрывай скидку на следующий заказ. Прыгай выше, собирай бонусы и выигрывай!</p>
+            </div>
+
+            <button class="btn btn-primary" onclick="navigateToScreen('gamesScreen')">
+                Начать игру
+            </button>
+        </div>
+
+        <!-- Экран 2: Выбор игры -->
+        <div class="screen games-screen" id="gamesScreen">
+            <div class="games-header">
+                <h1>Выбери игру</h1>
+                <p style="color: #999; font-size: 13px;">Проверь свою ловкость</p>
+            </div>
+
+            <div class="games-grid">
+                <div class="game-card" onclick="navigateToScreen('gameScreen')">
+                    <h3>🦖 Динозаврик</h3>
+                    <p>Классическая аркада. Прыгай через препятствия и собирай бонусы!</p>
+                </div>
+            </div>
+
+            <button class="btn btn-secondary" style="margin-top: 20px;" onclick="navigateToScreen('orderScreen')">
+                Назад к заказу
+            </button>
+        </div>
+
+        <!-- Экран 3: Сама игра -->
+        <div class="screen game-screen" id="gameScreen">
+            <div class="game-header">
+                <h2>Динозаврик</h2>
+                <div class="score-display">Очки: <span id="score">0</span></div>
+            </div>
+
+            <div class="game-canvas-wrapper">
+                <canvas id="gameCanvas"></canvas>
+            </div>
+
+            <div class="game-instructions" id="hintModal">
+                Нажми на экран или пробел для прыжка
+            </div>
+        </div>
+
+        <!-- Экран 4: Выбор промокода -->
+        <div class="screen promo-screen" id="promoScreen">
+            <h1>Выбери свой промокод</h1>
+
+            <div class="promo-grid">
+                <div class="promo-card">
+                    <div class="promo-code">BASKET200</div>
+                    <div class="promo-description">Скидка на продукты повседневного пользования</div>
+                    <div class="promo-discount">200 рублей на продукты для каждодневной корзины</div>
+                    <button class="promo-button" onclick="selectPromo('MAGNIT50', '200 рублей на продукты для каждодневной корзины')">Выбрать</button>
+                </div>
+
+                <div class="promo-card">
+                    <div class="promo-code">FRESH100</div>
+                    <div class="promo-description">Скидка на свежие продукты</div>
+                    <div class="promo-discount">100 рублей на продукты из категории Овощи, Фрукты или Зелень</div>
+                    <button class="promo-button" onclick="selectPromo('FRESH100', '100 рублей на продукты из категории Овощи, Фрукты или Зелень')">Выбрать</button>
+                </div>
+
+                <div class="promo-card">
+                    <div class="promo-code">DAIRY150</div>
+                    <div class="promo-description">Скидка на хлеб и выпечку</div>
+                    <div class="promo-discount">170 рублей на хлеб и булочки</div>
+                    <button class="promo-button" onclick="selectPromo('BAKERY200', '170 рублей на хлеб и булочки')">Выбрать</button>
+                </div>
+
+                <div class="promo-card">
+                    <div class="promo-code">SNACK120</div>
+                    <div class="promo-description">Скидка на снеки</div>
+                    <div class="promo-discount">120 рублей на перекусы и полезные снеки</div>
+                    <button class="promo-button" onclick="selectPromo('MEGA300', '120 рублей на перекусы и полезные снеки')">Выбрать</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно при проигрыше -->
+    <div class="modal-overlay" id="lossModal">
+        <div class="modal">
+            <div class="modal-emoji">😔</div>
+            <h3>Попробуй еще раз!</h3>
+            <p>Ты не дошел до финиша. Но не переживай, у тебя еще есть попытки!</p>
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="restartGame()">Играть снова</button>
+                <button class="btn btn-secondary" onclick="navigateToScreen('gamesScreen')">Выбрать другую игру</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно при выигрыше -->
+    <div class="modal-overlay" id="winModal">
+        <div class="modal">
+            <div class="modal-emoji">🎉</div>
+            <h3>Поздравляем!</h3>
+            <p>Ты прошел игру! Теперь выбери свой промокод и получи скидку на заказ.</p>
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="navigateToScreen('promoScreen')">Выбрать промокод</button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Финальное модальное окно с выбранным промокодом -->
+    <div class="modal-overlay" id="finalModal">
+        <div class="modal final-modal">
+            <div class="modal-emoji">✨</div>
+            <h3>Готово!</h3>
+            <p>Ваш промокод:</p>
+            <div class="final-code" id="finalCode">MAGNIT50</div>
+            <p class="final-text" id="finalDescription">50 рублей на фрукты и овощи</p>
+            <div class="button-group" style="margin-top: 20px;">
+                <button class="btn btn-primary" onclick="startNewCycle()">Начать заново</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Глобальные переменные для навигации
+        const screens = {
+            orderScreen: document.getElementById('orderScreen'),
+            gamesScreen: document.getElementById('gamesScreen'),
+            gameScreen: document.getElementById('gameScreen'),
+            promoScreen: document.getElementById('promoScreen')
+        };
+
+        const modals = {
+            lossModal: document.getElementById('lossModal'),
+            winModal: document.getElementById('winModal'),
+            finalModal: document.getElementById('finalModal'),
+            hintModal: document.getElementById('hintModal'),
+        };
+
+        function navigateToScreen(screenId) {
+            Object.values(screens).forEach(screen => screen.classList.remove('active'));
+            Object.values(modals).forEach(modal => modal.classList.remove('active'));
+            
+            if (screens[screenId]) {
+                screens[screenId].classList.add('active');
+                if (screenId === 'gameScreen') {
+                    if (game) {
+                        game.reset();
+                        game.start();
+
+
+                        modals.hintModal.classList.add('active')
+                        setTimeout(() => {
+                            modals.hintModal.classList.remove('active');
+                        }, 1500)
+                    }
+                }
+            }
+        }
+
+        function selectPromo(code, description) {
+            document.getElementById('finalCode').textContent = code;
+            document.getElementById('finalDescription').textContent = description;
+            modals.finalModal.classList.add('active');
+        }
+
+        function startNewCycle() {
+            modals.finalModal.classList.remove('active');
+            navigateToScreen('orderScreen');
+        }
+
+        function restartGame() {
+            modals.lossModal.classList.remove('active');
+            navigateToScreen('gameScreen');
+        }
+
+        function showLossModal() {
+            modals.lossModal.classList.add('active');
+        }
+
+        function showWinModal() {
+            modals.winModal.classList.add('active');
+        }
+
+        // Полифиллы для старых браузеров
+        (function() {
+            // requestAnimationFrame полифилл
+            var lastTime = 0;
+            var vendors = ['webkit', 'moz'];
+            for (var x = 0; x < vendors.length && !window.requestAnimationFrame; ++x) {
+                window.requestAnimationFrame = window[vendors[x] + 'RequestAnimationFrame'];
+                window.cancelAnimationFrame = window[vendors[x] + 'CancelAnimationFrame'] || 
+                                            window[vendors[x] + 'CancelRequestAnimationFrame'];
+            }
+            if (!window.requestAnimationFrame) {
+                window.requestAnimationFrame = function(callback) {
+                    var currTime = new Date().getTime();
+                    var timeToCall = Math.max(0, 16 - (currTime - lastTime));
+                    var id = window.setTimeout(function() { callback(currTime + timeToCall); }, timeToCall);
+                    lastTime = currTime + timeToCall;
+                    return id;
+                };
+            }
+            if (!window.cancelAnimationFrame) {
+                window.cancelAnimationFrame = function(id) {
+                    clearTimeout(id);
+                };
+            }
+
+            // Array.forEach полифилл для очень старых браузеров
+            if (!Array.prototype.forEach) {
+                Array.prototype.forEach = function(callback, thisArg) {
+                    var T, k;
+                    if (this == null) {
+                        throw new TypeError('this is null or not defined');
+                    }
+                    var O = Object(this);
+                    var len = O.length >>> 0;
+                    if (typeof callback !== 'function') {
+                        throw new TypeError(callback + ' is not a function');
+                    }
+                    if (arguments.length > 1) {
+                        T = thisArg;
+                    }
+                    k = 0;
+                    while (k < len) {
+                        var kValue;
+                        if (k in O) {
+                            kValue = O[k];
+                            callback.call(T, kValue, k, O);
+                        }
+                        k++;
+                    }
+                };
+            }
+
+            // Array.filter полифилл
+            if (!Array.prototype.filter) {
+                Array.prototype.filter = function(fun) {
+                    if (this === void 0 || this === null) {
+                        throw new TypeError();
+                    }
+                    var t = Object(this);
+                    var len = t.length >>> 0;
+                    if (typeof fun !== 'function') {
+                        throw new TypeError();
+                    }
+                    var res = [];
+                    var thisArg = arguments.length >= 2 ? arguments[1] : void 0;
+                    for (var i = 0; i < len; i++) {
+                        if (i in t) {
+                            var val = t[i];
+                            if (fun.call(thisArg, val, i, t)) {
+                                res.push(val);
+                            }
+                        }
+                    }
+                    return res;
+                };
+            }
+        })();
+
+        // Игровой код
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            const vh = window.innerHeight || document.documentElement.clientHeight;
+            canvas.height = vh;
+        }
+
+        // Функция для вычисления масштаба в зависимости от размера экрана
+        function getScaleFactor() {
+            const baseWidth = 375; // Базовая ширина для мобильных
+            const currentWidth = window.innerWidth;
+            if (currentWidth <= 600) {
+                return Math.max(0.8, currentWidth / baseWidth);
+            }
+            return 1;
+        }
+
+        // Инициализация canvas
+        resizeCanvas();
+        
+        // Оптимизация обработчика resize с debounce
+        var resizeTimeout;
+        function handleResize() {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(function() {
+                resizeCanvas();
+                if (typeof game !== 'undefined' && game) {
+                    game.onResize();
+                }
+            }, 100);
+        }
+        
+        if (window.addEventListener) {
+            window.addEventListener('resize', handleResize, false);
+        } else if (window.attachEvent) {
+            window.attachEvent('onresize', handleResize);
+        }
+
+        // Базовые константы игры
+        // Скорость и физика - постоянные для всех размеров экрана
+        const GRAVITY = 0.4;
+        const JUMP_STRENGTH = -10; // Постоянная скорость прыжка
+        const OBSTACLE_SPEED = 4; // Постоянная скорость препятствий
+        const WINNING_SCORE = 7;
+        
+        // Размеры объектов масштабируются, но скорость остается постоянной
+        let scaleFactor = getScaleFactor();
+        let PLAYER_WIDTH = Math.round(40 * scaleFactor);
+        let PLAYER_HEIGHT = Math.round(50 * scaleFactor);
+        let GROUND_LEVEL = canvas.height - Math.round(100 * scaleFactor);
+        let OBSTACLE_WIDTH = Math.round(30 * scaleFactor);
+        let OBSTACLE_HEIGHT = Math.round(40 * scaleFactor);
+        let BONUS_SIZE = Math.round(20 * scaleFactor);
+        let MIN_OBSTACLE_DISTANCE = Math.round(150 * scaleFactor);
+        let MAX_OBSTACLE_DISTANCE = Math.round(300 * scaleFactor);
+
+        class Player {
+            constructor() {
+                this.x = Math.round(50 * scaleFactor);
+                this.updateDimensions();
+                this.y = GROUND_LEVEL;
+                this.velocityY = 0;
+                this.isJumping = false;
+            }
+
+            updateDimensions() {
+                this.width = PLAYER_WIDTH;
+                this.height = PLAYER_HEIGHT;
+            }
+
+            update() {
+                this.velocityY += GRAVITY;
+                this.y += this.velocityY;
+
+                if (this.y >= GROUND_LEVEL) {
+                    this.y = GROUND_LEVEL;
+                    this.velocityY = 0;
+                    this.isJumping = false;
+                }
+            }
+
+            jump() {
+                if (!this.isJumping) {
+                    this.velocityY = JUMP_STRENGTH;
+                    this.isJumping = true;
+                }
+            }
+
+            draw() {
+                const eyeOffset = Math.round(10 * scaleFactor);
+                const eyeSize = Math.round(8 * scaleFactor);
+                const pupilOffset = Math.round(11 * scaleFactor);
+                const pupilSize = Math.round(4 * scaleFactor);
+                const tailOffset = Math.round(20 * scaleFactor);
+                const tailWidth = Math.round(15 * scaleFactor);
+                
+                ctx.fillStyle = '#d32f2f';
+                ctx.fillRect(this.x, this.y, this.width, this.height);
+                
+                // Глаза
+                ctx.fillStyle = 'white';
+                ctx.fillRect(this.x + eyeOffset, this.y + eyeOffset, eyeSize, eyeSize);
+                ctx.fillRect(this.x + eyeOffset + Math.round(12 * scaleFactor), this.y + eyeOffset, eyeSize, eyeSize);
+                
+                // Зрачки
+                ctx.fillStyle = 'black';
+                ctx.fillRect(this.x + pupilOffset, this.y + pupilOffset, pupilSize, pupilSize);
+                ctx.fillRect(this.x + pupilOffset + Math.round(12 * scaleFactor), this.y + pupilOffset, pupilSize, pupilSize);
+
+                // Буква М на теле
+                ctx.fillStyle = 'white';
+                ctx.font = `bold ${Math.round(18 * scaleFactor)}px Arial`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('М', this.x + this.width / 2, this.y + this.height / 1.5);
+
+                // Хвост
+                ctx.fillStyle = '#d32f2f';
+                ctx.beginPath();
+                ctx.moveTo(this.x + this.width, this.y + tailOffset);
+                ctx.lineTo(this.x + this.width + tailWidth, this.y + eyeOffset);
+                ctx.lineTo(this.x + this.width + Math.round(10 * scaleFactor), this.y + Math.round(30 * scaleFactor));
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            getBounds() {
+                return {
+                    x: this.x,
+                    y: this.y,
+                    width: this.width,
+                    height: this.height
+                };
+            }
+        }
+
+        class Obstacle {
+            constructor(x) {
+                this.x = x;
+                this.y = GROUND_LEVEL;
+                this.width = OBSTACLE_WIDTH;
+                this.height = OBSTACLE_HEIGHT;
+            }
+
+            update() {
+                this.x -= OBSTACLE_SPEED;
+            }
+
+            draw() {
+                ctx.fillStyle = '#333';
+                ctx.fillRect(Math.round(this.x), Math.round(this.y), Math.round(this.width), Math.round(this.height));
+
+                // Шипы препятствия - с точным округлением координат для ровного отображения
+                ctx.fillStyle = '#666';
+                const spikeCount = 3;
+                const obstacleWidth = Math.round(this.width);
+                const spikeTotalWidth = Math.round(10 * scaleFactor); // Ширина одного шипа
+                const spikeHeight = Math.round(8 * scaleFactor);
+                const totalSpikesWidth = spikeCount * spikeTotalWidth;
+                const startX = Math.round(this.x) + Math.round((obstacleWidth - totalSpikesWidth) / 2); // Центрируем шипы
+                
+                for (let i = 0; i < spikeCount; i++) {
+                    const spikeX = Math.round(startX + i * spikeTotalWidth);
+                    const spikeTopX = Math.round(spikeX + spikeTotalWidth / 2);
+                    const spikeRightX = Math.round(spikeX + spikeTotalWidth);
+                    const spikeY = Math.round(this.y);
+                    const spikeTopY = Math.round(spikeY - spikeHeight);
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(spikeX, spikeY);
+                    ctx.lineTo(spikeTopX, spikeTopY);
+                    ctx.lineTo(spikeRightX, spikeY);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+            }
+
+            getBounds() {
+                return {
+                    x: this.x,
+                    y: this.y,
+                    width: this.width,
+                    height: this.height
+                };
+            }
+
+            isOffscreen() {
+                return this.x + this.width < 0;
+            }
+        }
+
+        class Bonus {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.size = BONUS_SIZE;
+                this.collected = false;
+            }
+
+            update() {
+                this.x -= OBSTACLE_SPEED;
+            }
+
+            draw() {
+                ctx.fillStyle = '#FFD700';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Блеск
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+                ctx.beginPath();
+                ctx.arc(this.x - 5, this.y - 5, this.size * 0.4, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            getBounds() {
+                return {
+                    x: this.x - this.size,
+                    y: this.y - this.size,
+                    width: this.size * 2,
+                    height: this.size * 2
+                };
+            }
+
+            isOffscreen() {
+                return this.x < 0;
+            }
+        }
+
+        class Game {
+            constructor() {
+                this.player = new Player();
+                this.obstacles = [];
+                this.bonuses = [];
+                this.score = 0;
+                this.gameRunning = false;
+                this.lastObstacleX = canvas.width + 100;
+                this.frameCount = 0;
+                this.gameLoopId = null;
+                this.updateScale();
+            }
+
+            updateScale() {
+                // Обновляем только размеры объектов, скорость остается постоянной
+                scaleFactor = getScaleFactor();
+                PLAYER_WIDTH = Math.round(40 * scaleFactor);
+                PLAYER_HEIGHT = Math.round(50 * scaleFactor);
+                OBSTACLE_WIDTH = Math.round(30 * scaleFactor);
+                OBSTACLE_HEIGHT = Math.round(40 * scaleFactor);
+                BONUS_SIZE = Math.round(20 * scaleFactor);
+                MIN_OBSTACLE_DISTANCE = Math.round(150 * scaleFactor);
+                MAX_OBSTACLE_DISTANCE = Math.round(300 * scaleFactor);
+            }
+
+            onResize() {
+                this.updateScale();
+                GROUND_LEVEL = canvas.height - Math.round(100 * scaleFactor);
+                if (this.player) {
+                    this.player.updateDimensions();
+                    this.player.x = Math.round(50 * scaleFactor);
+                    this.player.y = GROUND_LEVEL;
+                }
+            }
+
+            start() {
+                this.gameRunning = true;
+                if (this.gameLoopId) {
+                    cancelAnimationFrame(this.gameLoopId);
+                }
+                this.gameLoop();
+            }
+
+            reset() {
+                this.updateScale();
+                GROUND_LEVEL = canvas.height - Math.round(100 * scaleFactor);
+                this.player = new Player();
+                this.obstacles = [];
+                this.bonuses = [];
+                this.score = 0;
+                this.lastObstacleX = canvas.width + 100;
+                this.frameCount = 0;
+                this.gameRunning = false;
+                if (this.gameLoopId) {
+                    cancelAnimationFrame(this.gameLoopId);
+                    this.gameLoopId = null;
+                }
+                document.getElementById('score').textContent = '0';
+            }
+
+            spawn() {
+                if (this.obstacles.length === 0) {
+                    const initialX = canvas.width + 200;
+                    this.obstacles.push(new Obstacle(initialX));
+                    const bonusY = GROUND_LEVEL - Math.round(100 * scaleFactor);
+                    this.bonuses.push(new Bonus(initialX + OBSTACLE_WIDTH / 2, bonusY));
+                    return;
+                }
+
+                const lastObstacle = this.obstacles[this.obstacles.length - 1];
+                const distance = Math.random() * (MAX_OBSTACLE_DISTANCE - MIN_OBSTACLE_DISTANCE) + MIN_OBSTACLE_DISTANCE;
+                
+                if (lastObstacle.x < canvas.width - distance) {
+                    const newX = canvas.width + 100;
+                    
+                    // Спавн препятствия
+                    this.obstacles.push(new Obstacle(newX));
+                    
+                    // Спавн бонуса выше препятствия
+                    if (Math.random() > 0.4) {
+                        const bonusY = GROUND_LEVEL - Math.round(100 * scaleFactor);
+                        this.bonuses.push(new Bonus(newX + OBSTACLE_WIDTH / 2, bonusY));
+                    }
+                }
+            }
+
+            update() {
+                if (!this.gameRunning) return;
+
+                this.frameCount++;
+                this.player.update();
+
+                // Спавн препятствий и бонусов каждый кадр
+                this.spawn();
+
+                // Обновление препятствий
+                this.obstacles = this.obstacles.filter(obstacle => {
+                    obstacle.update();
+                    return !obstacle.isOffscreen();
+                });
+
+                // Обновление бонусов
+                this.bonuses = this.bonuses.filter(bonus => {
+                    bonus.update();
+                    return !bonus.isOffscreen();
+                });
+
+                // Проверка столкновений с препятствиями
+                const playerBounds = this.player.getBounds();
+                for (let obstacle of this.obstacles) {
+                    const obstacleBounds = obstacle.getBounds();
+                    if (this.checkCollision(playerBounds, obstacleBounds)) {
+                        this.gameRunning = false;
+                        showLossModal();
+                        return;
+                    }
+                }
+
+                // Проверка сбора бонусов
+                for (let bonus of this.bonuses) {
+                    const bonusBounds = bonus.getBounds();
+                    if (this.checkCollision(playerBounds, bonusBounds) && !bonus.collected) {
+                        bonus.collected = true;
+                        this.score++;
+                        document.getElementById('score').textContent = this.score;
+
+                        if (this.score >= WINNING_SCORE) {
+                            this.gameRunning = false;
+                            showWinModal();
+                        }
+                    }
+                }
+
+                this.bonuses = this.bonuses.filter(b => !b.collected);
+            }
+
+            draw() {
+                // Очистка экрана
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Фон
+                const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+                gradient.addColorStop(0, '#87ceeb');
+                gradient.addColorStop(1, '#e0f6ff');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // Земля
+                ctx.fillStyle = '#90EE90';
+                ctx.fillRect(0, GROUND_LEVEL, canvas.width, canvas.height - GROUND_LEVEL);
+
+                // Рисование игровых объектов
+                this.player.draw();
+                this.obstacles.forEach(obstacle => obstacle.draw());
+                this.bonuses.forEach(bonus => bonus.draw());
+            }
+
+            checkCollision(rect1, rect2) {
+                return rect1.x < rect2.x + rect2.width &&
+                       rect1.x + rect1.width > rect2.x &&
+                       rect1.y < rect2.y + rect2.height &&
+                       rect1.y + rect1.height > rect2.y;
+            }
+
+            gameLoop() {
+                if (!this.gameRunning) return;
+                this.update();
+                this.draw();
+                var self = this;
+                this.gameLoopId = requestAnimationFrame(function() {
+                    self.gameLoop();
+                });
+            }
+        }
+
+        const game = new Game();
+
+        // Обработчики событий с кросс-браузерной поддержкой
+        function handleKeyDown(e) {
+            console.log(e)
+            const key = e.key || e.keyCode === 32
+            if ((key === ' ' || key === 32) && typeof game !== 'undefined' && game.gameRunning) {
+                if (game.player) {
+                    game.player.jump();
+                }
+            }
+        }
+        
+        function handleCanvasClick() {
+            if (typeof game !== 'undefined' && game.gameRunning && game.player) {
+                game.player.jump();
+            }
+        }
+        
+        function handleTouchStart(e) {
+            if (typeof game !== 'undefined' && game.gameRunning && game.player) {
+                if (e.preventDefault) {
+                    e.preventDefault();
+                } else {
+                    e.returnValue = false;
+                }
+                game.player.jump();
+            }
+        }
+        
+        // Регистрация обработчиков с кросс-браузерной поддержкой
+        if (document.addEventListener) {
+            document.addEventListener('keydown', handleKeyDown, false);
+            canvas.addEventListener('click', handleCanvasClick, false);
+            canvas.addEventListener('touchstart', handleTouchStart, false);
+        } else if (document.attachEvent) {
+            document.attachEvent('onkeydown', handleKeyDown);
+            canvas.attachEvent('onclick', handleCanvasClick);
+            canvas.attachEvent('ontouchstart', handleTouchStart);
+        }
+    </script>
+</body>
+</html>
